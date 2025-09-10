@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionBoard</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Authentication Section -->
+  <div id="auth-section" class="container">
+    <h1 class="logo">VisionBoard</h1>
+    <!-- Login Form -->
+    <div id="login-form" class="auth-form">
+      <h2>Login</h2>
+      <input id="login-username" type="text" placeholder="Username" autocomplete="username">
+      <input id="login-password" type="password" placeholder="Password" autocomplete="current-password">
+      <button id="login-btn" class="primary-btn">Login</button>
+      <p class="switch-form">Don't have an account? <span id="show-signup" class="link">Sign up</span></p>
+    </div>
+    <!-- Signup Form -->
+    <div id="signup-form" class="auth-form hidden">
+      <h2>Sign Up</h2>
+      <input id="signup-username" type="text" placeholder="Username" autocomplete="username">
+      <input id="signup-password" type="password" placeholder="Password" autocomplete="new-password">
+      <button id="signup-btn" class="primary-btn">Sign Up</button>
+      <p class="switch-form">Already have an account? <span id="show-login" class="link">Login</span></p>
+    </div>
+    <p id="auth-error" class="error"></p>
+  </div>
+
+  <!-- Home Section -->
+  <div id="home-section" class="hidden">
+    <div class="navbar">
+      <h1 class="logo nav-title">VisionBoard</h1>
+      <button id="logout-btn" class="secondary-btn">Logout</button>
+    </div>
+    <div id="daily-inspiration" class="daily-inspiration">
+      <!-- Daily inspiration content injected via JS -->
+    </div>
+    <div id="board-list" class="board-list">
+      <h2>Your Boards</h2>
+      <div id="boards-container" class="boards-container"></div>
+      <button id="create-board-btn" class="primary-btn">Create New Board</button>
+    </div>
+  </div>
+
+  <!-- Board Section -->
+  <div id="board-section" class="hidden">
+    <div class="navbar">
+      <button id="back-home-btn" class="secondary-btn">&larr; Back</button>
+      <h1 id="board-title" class="logo nav-title"></h1>
+      <button id="logout-btn-board" class="secondary-btn">Logout</button>
+    </div>
+    <div id="board-content" class="board-content">
+      <div id="tiles-container" class="tiles-container"></div>
+      <button id="add-tile-btn" class="primary-btn add-tile-btn">Add Tile</button>
+      <div id="wins-section" class="wins-section hidden">
+        <h3>Wins</h3>
+        <div id="wins-container" class="tiles-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Adding Tile -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="tile-modal" class="modal">
+      <h2>Add Tile</h2>
+      <input id="tile-text" type="text" placeholder="Affirmation">
+      <input id="tile-image" type="file" accept="image/*">
+      <label for="tile-size">Tile Size:</label>
+      <select id="tile-size">
+        <option value="small">Small</option>
+        <option value="medium" selected>Medium</option>
+        <option value="large">Large</option>
+      </select>
+      <div class="modal-actions">
+        <button id="save-tile-btn" class="primary-btn">Save Tile</button>
+        <button id="close-modal-btn" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
